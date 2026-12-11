@@ -59,13 +59,59 @@ footer{background:#211b16;color:#d7c9b9;padding:35px 8vw;display:flex;justify-co
 .contact-social{margin-top:34px;color:#d8b48d;font-size:10px;letter-spacing:.22em}
 .contact-page-link{display:inline-block;margin-top:8px;color:#fffaf2;text-decoration:underline;text-underline-offset:4px;font-size:13px}
 
+
+.order-section{background:#f1e8dc;padding:96px 8vw}
+.order-wrap{max-width:1100px;margin:0 auto}
+.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.order-builder,.cart-panel,.customer-panel{background:#fffaf2;border:1px solid #e2d4c2;padding:26px;box-shadow:0 10px 25px #241d170a}
+.order-builder h3,.cart-panel h3,.customer-panel h3{font:25px Georgia,serif;font-weight:normal;margin:0 0 20px}
+.order-section label{display:block;font-size:12px;font-weight:bold;letter-spacing:.04em;margin:13px 0 6px;color:#55483c}
+.order-section input,.order-section select,.order-section textarea{width:100%;border:1px solid #d9cbbb;background:#fff;padding:12px;border-radius:4px;color:#241d17;font:14px Arial,sans-serif}
+.order-fields{display:grid;grid-template-columns:1fr 120px;gap:12px}
+.order-add,.send-order,.copy-again{border:0;cursor:pointer;font-weight:bold;letter-spacing:.1em;padding:15px 18px;transition:.2s}
+.order-add{background:#354638;color:#fff;width:100%;margin-top:18px}
+.order-add:hover{background:#26382b}
+.cart-panel h3{display:flex;justify-content:space-between;gap:12px;align-items:center}
+#cart-count{font:11px Arial,sans-serif;color:#76695d;background:#f1e8dc;padding:6px 9px;border-radius:20px}
+.cart-items{min-height:90px}
+.empty-cart{font-size:13px;color:#76695d}
+.cart-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid #e9dfd2;font-size:13px}
+.cart-row small{display:block;color:#76695d;margin-top:4px}
+.cart-row button{border:0;background:none;color:#a33b2f;text-decoration:underline;cursor:pointer;font-size:11px;padding:5px 0}
+.cart-total{display:flex;justify-content:space-between;border-top:2px solid #211b16;margin-top:15px;padding-top:15px;font-size:14px}
+.cart-total strong{font:24px Georgia,serif}
+.customer-panel{margin-top:22px}
+.customer-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.address-field[hidden]{display:none}
+.send-order{width:100%;margin-top:20px;background:#0084ff;color:#fff}
+.send-order:hover{background:#0069d9}
+.order-hint{font-size:11px;color:#76695d;line-height:1.7;margin:12px 0 0}
+.order-feedback{font-size:13px;margin-top:12px;color:#354638}
+.order-copy-text{display:none;margin-top:12px}
+.order-copy-text.visible{display:block}
+.copy-again{margin-top:8px;background:#354638;color:#fff}
+@media(max-width:800px){.order-section{padding:70px 7vw}.order-layout{grid-template-columns:1fr}.customer-grid{grid-template-columns:1fr}.order-fields{grid-template-columns:1fr 100px}}
+
+
+.delivery-map-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.map-location-button{background:#354638;color:#fff;border:0;border-radius:4px;padding:10px 13px;cursor:pointer;font-size:12px}
+.map-tip,.pin-status{font-size:12px;color:#76695d}
+.delivery-map{height:300px;width:100%;margin-top:12px;border:1px solid #d9cbbb;border-radius:6px;z-index:1}
+.pin-status{margin-top:8px}
+.delivery-map-link{display:inline-block;margin-top:8px;color:#28613c;font-size:12px}
+@media(max-width:600px){.delivery-map{height:260px}}
+
+
+#order-category{font-weight:bold;border:2px solid #354638;background:#f8f2e9}
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="#home"><img src="images/BeanLogo.png" width="180px" alt=""></a>
+  <a class="brand" href="#home">THE <span>BEAN</span></a>
   <nav class="navlinks" aria-label="Main navigation">
-    <a href="#about">Our story</a><a href="#menu">Drinks</a><a href="#food-menu">Food</a><a href="#visit">Visit us</a><a href="#contact">Contact</a>
+    <a href="#about">Our story</a><a href="#menu">Drinks</a><a href="#food-menu">Food</a><a href="#order">Order online</a><a href="#visit">Visit us</a><a href="#contact">Contact</a>
   </nav>
   <a class="nav-cta" href="#menu">Explore menu</a>
 </header>
@@ -73,10 +119,10 @@ footer{background:#211b16;color:#d7c9b9;padding:35px 8vw;display:flex;justify-co
 <section class="hero" id="home">
   <div class="hero-copy">
     <div class="eyebrow">Coffee • Comfort • Connection</div>
-    <h1>Your daily<br>dose of <em>good beverages.</em></h1>
+    <h1>Your daily<br>dose of <em>good food and beverage.</em></h1>
     <p>Slow down, sip something lovely, and make room for good moments. Welcome to The Bean — your cozy corner for coffee, treats, and comfort food.</p>
     <div class="hero-actions">
-      <a class="btn" href="#menu">Discover the menu</a>
+      <a class="btn" href="#menu">Discover the menu</a><a class="messenger-button" href="#order">🛒 ORDER NOW</a>
       <a class="messenger-button" href="https://m.me/61580304597179" target="_blank" rel="noopener noreferrer">💬 MESSAGE US</a>
     </div>
   </div>
@@ -97,16 +143,19 @@ footer{background:#211b16;color:#d7c9b9;padding:35px 8vw;display:flex;justify-co
   <div class="drinks-gallery">
     <a class="drink-menu-card" href="images/drinks-frappuccino.webp" target="_blank" rel="noopener" aria-label="Open Frappuccino menu in a new tab">
       <img src="images/drinks-frappuccino.webp" alt="The Bean Frappuccino Cream Base and Frappuccino Coffee Base menu" loading="lazy">
-      <span class="drink-card-caption"><strong>Milktea & Fruit Tea</strong><small>Tap to enlarge <span aria-hidden="true">↗</span></small></span>
-    </a>
-    <a class="drink-menu-card" href="images/drinks-espresso-matcha.webp" target="_blank" rel="noopener" aria-label="Open Espresso and Matcha menu in a new tab">
-      <img src="images/drinks-espresso-matcha.webp" alt="The Bean Espresso, Hot Coffee, Matcha Series and Milk Based menu" loading="lazy">
       <span class="drink-card-caption"><strong>Frappuccino</strong><small>Tap to enlarge <span aria-hidden="true">↗</span></small></span>
     </a>
-    <a class="drink-menu-card" href="images/drinks-milktea-fruittea.webp" target="_blank" rel="noopener" aria-label="Open Milk Tea and Fruit Tea menu in a new tab">
-      <img src="images/drinks-milktea-fruittea.webp" alt="The Bean Milk Tea Cheesecake, Tiramisu, Fruit Tea, Soda and Bean Sundae menu" loading="lazy">
+
+    <a class="drink-menu-card" href="images/drinks-espresso-matcha.webp" target="_blank" rel="noopener" aria-label="Open Espresso and Matcha menu in a new tab">
+      <img src="images/drinks-espresso-matcha.webp" alt="The Bean Espresso, Hot Coffee, Matcha Series and Milk Based menu" loading="lazy">
       <span class="drink-card-caption"><strong>Espresso & Matcha</strong><small>Tap to enlarge <span aria-hidden="true">↗</span></small></span>
     </a>
+
+    <a class="drink-menu-card" href="images/drinks-milktea-fruittea.webp" target="_blank" rel="noopener" aria-label="Open Milk Tea and Fruit Tea menu in a new tab">
+      <img src="images/drinks-milktea-fruittea.webp" alt="The Bean Milk Tea Cheesecake, Tiramisu, Fruit Tea, Soda and Bean Sundae menu" loadsing="lazy">
+      <span class="drink-card-caption"><strong>Milk Tea & Fruit Tea</strong><small>Tap to enlarge <span aria-hidden="true">↗</span></small></span>
+    </a>
+
   </div>
   <p class="menu-note">Prices are shown on each menu board. Tap a board to open the full-size image.</p>
 </section>
@@ -128,6 +177,70 @@ footer{background:#211b16;color:#d7c9b9;padding:35px 8vw;display:flex;justify-co
   </div>
   <p class="menu-note">Prices and options are shown on each menu board. Tap a board to open the full-size image.</p>
 </section>
+
+<section class="order-section" id="order">
+  <div class="order-wrap">
+    <div class="section-head">
+      <div class="eyebrow">Order directly from The Bean</div>
+      <h2>Build your order.</h2>
+      <p>Choose your favorites, add them to your cart, then send your order to us through Facebook Messenger.</p>
+    </div>
+    <div class="order-layout">
+      <div class="order-builder">
+        <h3>1. Choose your items</h3>
+        <label for="order-category">What would you like to order?</label>
+        <select id="order-category">
+          <option value="Drinks">☕ Drinks</option>
+          <option value="Food">🍕 Food</option>
+        </select>
+        <label for="order-product">Select a menu item</label>
+        <select id="order-product"></select>
+        <div class="order-fields">
+          <div><label for="order-variant">Size / option</label><select id="order-variant"></select></div>
+          <div><label for="order-qty">Quantity</label><input id="order-qty" type="number" min="1" max="30" value="1"></div>
+        </div>
+        <label for="order-notes">Item notes (optional)</label>
+        <input id="order-notes" type="text" maxlength="120" placeholder="e.g. less ice, no onions">
+        <button class="order-add" id="add-to-cart" type="button">+ ADD TO CART</button>
+        <p class="order-hint">Prices are based on the menu boards provided. For items with choices, select the size or option before adding.</p>
+      </div>
+      <aside class="cart-panel">
+        <h3>2. Your cart <span id="cart-count">0 items</span></h3>
+        <div id="cart-items" class="cart-items"><p class="empty-cart">Your cart is empty. Add something delicious!</p></div>
+        <div class="cart-total"><span>Estimated total</span><strong id="cart-total">₱0</strong></div>
+      </aside>
+    </div>
+    <div class="customer-panel">
+      <h3>3. Your details</h3>
+      <div class="customer-grid">
+        <div><label for="customer-name">Name *</label><input id="customer-name" type="text" autocomplete="name" placeholder="Your name" required></div>
+        <div><label for="customer-phone">Contact number *</label><input id="customer-phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
+        <div><label for="order-type">Order type *</label><select id="order-type"><option value="Pickup">Pickup</option><option value="Dine-in">Dine-in</option><option value="Delivery">Delivery</option></select></div>
+        <div id="address-wrap" class="address-field" hidden>
+          <label for="customer-address">Delivery address *</label>
+          <input id="customer-address" type="text" autocomplete="street-address" placeholder="House / street / barangay / town">
+          <div class="delivery-map-tools">
+            <button type="button" id="use-my-location" class="map-location-button">◎ Use my current location</button>
+            <span class="map-tip">Or tap the map to drop your pin.</span>
+          </div>
+          <div id="delivery-map" class="delivery-map" aria-label="Pin your delivery location on the map"></div>
+          <div id="pin-status" class="pin-status">No delivery pin selected yet.</div>
+          <input type="hidden" id="delivery-lat">
+          <input type="hidden" id="delivery-lng">
+          <a id="delivery-map-link" class="delivery-map-link" href="#" target="_blank" rel="noopener" hidden>Open pinned location in Google Maps ↗</a>
+        </div>
+      </div>
+      <label for="order-instructions">Order instructions (optional)</label>
+      <textarea id="order-instructions" rows="3" placeholder="Preferred pickup time or other requests"></textarea>
+      <button class="send-order" id="send-order" type="button">💬 COPY ORDER & OPEN MESSENGER</button>
+      <p class="order-hint">Your order is not confirmed until The Bean replies and confirms availability, total and delivery details. This website sends your prepared order text to Messenger; it does not automatically submit or charge payment.</p>
+      <div id="order-feedback" class="order-feedback" role="status" aria-live="polite"></div>
+      <textarea id="order-copy-text" class="order-copy-text" rows="8" readonly aria-label="Order summary to copy"></textarea>
+      <button id="copy-again" class="copy-again" type="button" hidden>Copy order summary again</button>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="story">
   <div class="story">
     <div class="story-visual" role="img" aria-label="The Bean coffee-inspired graphic"><div class="beans"></div></div>
@@ -171,5 +284,256 @@ footer{background:#211b16;color:#d7c9b9;padding:35px 8vw;display:flex;justify-co
    rel="noopener noreferrer"
    aria-label="Message The Bean on Facebook Messenger"
    title="Message The Bean">💬</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+  const products = [
+    // Espresso and Matcha: prices transcribed from the supplied Drinks menu board.
+    {name:"Americano (Iced)", prices:{Tall:59,Grande:79,Venti:89}},
+    ...["Caramel Macchiato","Brown Sugar Macchiato","White Chocolate Mocha","Barista Drink","Vanilla Latte","Spanish Latte"].map(name=>({name,prices:{Tall:79,Grande:95,Venti:109}})),
+    {name:"Biscoff Latte",prices:{Tall:99,Grande:119,Venti:129}},
+    {name:"Sea Salt Latte",prices:{Tall:105,Grande:125,Venti:135}},
+    {name:"Matcha Espresso Fusion",prices:{Tall:109,Grande:119,Venti:129}},
+    {name:"Pure Matcha Latte",prices:{Tall:69,Grande:89,Venti:109}},
+    {name:"Ube Matcha",prices:{Tall:79,Grande:99,Venti:119}},
+    {name:"Strawberry Cold Foam Matcha Latte",prices:{Tall:79,Grande:99,Venti:119}},
+    {name:"Oreo Matcha",prices:{Tall:89,Grande:99,Venti:109}},
+    {name:"Biscoff Matcha Latte",prices:{Tall:99,Grande:119,Venti:129}},
+    {name:"Sea Salt Matcha Oat",prices:{Tall:99,Grande:119,Venti:129}},
+    ...["Signature Chocolate","Strawberry Latte","Blueberry Latte"].map(name=>({name,prices:{Tall:69,Grande:89,Venti:109}})),
+    {name:"Pink Drink",prices:{Tall:85,Grande:100,Venti:115}},
+    {name:"Black Pink Oreo",prices:{Tall:89,Grande:109,Venti:129}},
+    {name:"Matcha Frappuccino",prices:{Tall:69,Grande:95,Venti:115}},
+    {name:"Strawberry Oreo Frappuccino",prices:{Tall:69,Grande:95,Venti:115}},
+    ...["Strawberries and Cream","White Chocolate Cream","Cookies and Cream","Chocolate Cream"].map(name=>({name,prices:{Tall:59,Grande:85,Venti:105}})),
+    {name:"Chocolate Chip Cream",prices:{Tall:79,Grande:99,Venti:115}},
+    {name:"Biscoff Cream",prices:{Tall:79,Grande:105,Venti:119}},
+    ...["Taro Cheesecake Cream","Mango Cheesecake Cream","Red Velvet Cheesecake Cream"].map(name=>({name,prices:{Tall:110,Grande:125,Venti:135}})),
+    {name:"Matcha Oreo Cheesecake Cream",prices:{Tall:115,Grande:130,Venti:140}},
+    {name:"Biscoff Matcha Cheesecake Cream",prices:{Tall:115,Grande:130,Venti:140}},
+    ...["Double Chocolate","Dark Chocolate","Java Chip","Salted Caramel","Espresso"].map(name=>({name:"Frappuccino Coffee Base - "+name,prices:{Tall:85,Grande:105,Venti:135}})),
+    ...["Matcha","Cookies and Cream","Okinawa","Wintermelon","Red Velvet"].map(name=>({name:"Milk Tea Cheesecake - "+name,prices:{Tall:29,Grande:49,Venti:69}})),
+    ...["Blueberry","Strawberry","Dark Chocolate","Tiger Boba","Taro","Salted Caramel","ButterScotch","Mixed Berries"].map(name=>({name:"Milk Tea - "+name,prices:{Tall:39,Grande:59,Venti:75}})),
+    ...["Green Apple","Lychee","Blueberry","Strawberry","Mixed Berries"].map(name=>({name:"Fruit Tea - "+name,prices:{Grande:39,Venti:49}})),
+    ...["Coke Float","Strawberry Soda","Blueberry Soda"].map(name=>({name:"Soda - "+name,prices:{Tall:39,Grande:59,Venti:75}})),
+    {name:"No Cheesecake Milk Tea",prices:{Grande:39,Venti:49}},
+    {name:"Matcha Tiramisu",prices:{Tall:99,Grande:119,Venti:139}},
+    {name:"Tiramisu Latte",prices:{Tall:105,Grande:120,Venti:135}},
+    {name:"Bean Sundae (Matcha/Oreo/Blueberry/Strawberry)",prices:{"Single":55}},
+    // Food board prices.
+    {name:"Pizza - Creamy Spinach",prices:{"Regular Pizza":185,"Overload Pizza":280}},
+    {name:"Pizza - Ham & Cheese",prices:{"Regular Pizza":150,"Overload Pizza":235}},
+    {name:"Pizza - Hawaiian",prices:{"Regular Pizza":175,"Overload Pizza":270}},
+    {name:"Pizza - Pepperoni",prices:{"Regular Pizza":175,"Overload Pizza":270}},
+    {name:"Chicken Poppers - Plain Rice",prices:{"Meal":65}},
+    {name:"Chicken Poppers - With Egg",prices:{"Meal":83}},
+    {name:"Chicken Poppers - With Egg & Fries",prices:{"Meal":105}},
+    {name:"Loaded Fries - Medium",prices:{"Regular":79,"Cheese":99,"Barbeque":99}},
+    {name:"Loaded Fries - Large",prices:{"Regular":129,"Cheese":149,"Barbeque":149}},
+    {name:"Loaded Fries - Extra Large",prices:{"Regular":219,"Cheese":239,"Barbeque":239}}
+  ];
+  const addOns = [
+    ["Cream Cheese",15],["Tapioca Pearl",10],["Espresso Shot",20],["Whip Cream",10],
+    ["Caramel Drizzle",20],["Chocolate Drizzle",20],["Breve Milk",20],["Oatmilk",35],
+    ["Heavy Cream",50],["Vanilla Sweet Cream",49],["Flavored Cold Foam",39],
+    ["Mozzarella",50],["Cream Cheese",45],["Pepperoni",45],["Italian Sausage",35],
+    ["Mushroom",20],["Bacon/Ham/Onion",25],["Melted Cheese",25]
+  ];
+  const productSelect=document.getElementById("order-product");
+  const categorySelect=document.getElementById("order-category");
+  const variantSelect=document.getElementById("order-variant");
+  const cart=[];
+  const peso=n=>"₱"+Number(n).toLocaleString("en-PH");
+  const foodProductNames=new Set([
+    "Pizza - Creamy Spinach","Pizza - Ham & Cheese","Pizza - Hawaiian","Pizza - Pepperoni",
+    "Chicken Poppers - Plain Rice","Chicken Poppers - With Egg","Chicken Poppers - With Egg & Fries",
+    "Loaded Fries - Medium","Loaded Fries - Large","Loaded Fries - Extra Large"
+  ]);
+  let visibleProducts=[];
+  function renderProductChoices(){
+    const category=categorySelect.value;
+    visibleProducts=products.map((p,index)=>({p,index}))
+      .filter(({p})=>category==="Food"?foodProductNames.has(p.name):!foodProductNames.has(p.name));
+    productSelect.innerHTML="";
+    visibleProducts.forEach(({p,index})=>{
+      const option=document.createElement("option");
+      option.value=String(index);
+      option.textContent=p.name;
+      productSelect.appendChild(option);
+    });
+    updateVariants();
+  }
+  function updateVariants(){
+    const p=products[Number(productSelect.value)];
+    if(!p)return;
+    variantSelect.innerHTML="";
+    Object.entries(p.prices).forEach(([label,price])=>{
+      const o=document.createElement("option");
+      o.value=label;
+      o.textContent=label+" — "+peso(price);
+      variantSelect.appendChild(o);
+    });
+  }
+  categorySelect.addEventListener("change",renderProductChoices);
+  function renderCart(){
+    const box=document.getElementById("cart-items");box.innerHTML="";
+    if(!cart.length)box.innerHTML='<p class="empty-cart">Your cart is empty. Add something delicious!</p>';
+    let total=0,count=0;
+    cart.forEach((item,i)=>{total+=item.price*item.qty;count+=item.qty;
+      const row=document.createElement("div");row.className="cart-row";
+      const info=document.createElement("div");info.textContent=item.name;
+      const small=document.createElement("small");small.textContent=item.variant+" · "+item.qty+" × "+peso(item.price)+(item.notes?" · "+item.notes:"");info.appendChild(small);
+      const right=document.createElement("div");right.style.textAlign="right";right.textContent=peso(item.price*item.qty);
+      const remove=document.createElement("button");remove.type="button";remove.textContent="Remove";remove.onclick=()=>{cart.splice(i,1);renderCart();};right.appendChild(remove);
+      row.append(info,right);box.appendChild(row);
+    });
+    document.getElementById("cart-total").textContent=peso(total);
+    document.getElementById("cart-count").textContent=count+" item"+(count===1?"":"s");
+  }
+  productSelect.addEventListener("change",updateVariants);
+  document.getElementById("add-to-cart").addEventListener("click",()=>{
+    const p=products[Number(productSelect.value)],variant=variantSelect.value;
+    const qty=Math.max(1,Math.min(30,parseInt(document.getElementById("order-qty").value||"1",10)));
+    const notes=document.getElementById("order-notes").value.trim();
+    cart.push({name:p.name,variant,price:p.prices[variant],qty,notes});
+    document.getElementById("order-qty").value=1;document.getElementById("order-notes").value="";
+    renderCart();
+  });
+  let deliveryMap, deliveryMarker;
+  const deliveryMapLink=document.getElementById("delivery-map-link");
+  function setDeliveryPin(lat,lng){
+    document.getElementById("delivery-lat").value=Number(lat).toFixed(6);
+    document.getElementById("delivery-lng").value=Number(lng).toFixed(6);
+    if(deliveryMarker) deliveryMarker.setLatLng([lat,lng]);
+    else deliveryMarker=L.marker([lat,lng]).addTo(deliveryMap);
+    document.getElementById("pin-status").textContent="Pinned location: "+Number(lat).toFixed(6)+", "+Number(lng).toFixed(6);
+    deliveryMapLink.href="https://www.google.com/maps?q="+lat+","+lng;
+    deliveryMapLink.hidden=false;
+  }
+  function initDeliveryMap(){
+    if(deliveryMap || !window.L) return;
+    // Start with the store's supplied coordinates; customers can move the pin.
+    deliveryMap=L.map("delivery-map").setView([18.5587222,121.2365278],15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(deliveryMap);
+    deliveryMap.on("click",e=>setDeliveryPin(e.latlng.lat,e.latlng.lng));
+    setTimeout(()=>deliveryMap.invalidateSize(),150);
+  }
+  document.getElementById("order-type").addEventListener("change",e=>{
+    const wrap=document.getElementById("address-wrap");
+    wrap.hidden=e.target.value!=="Delivery";
+    if(e.target.value==="Delivery"){
+      initDeliveryMap();
+      setTimeout(()=>deliveryMap && deliveryMap.invalidateSize(),180);
+    }
+  });
+  document.getElementById("use-my-location").addEventListener("click",()=>{
+    if(!navigator.geolocation){alert("Location is not supported by this browser. Please tap the map to pin your location.");return;}
+    navigator.geolocation.getCurrentPosition(pos=>{
+      initDeliveryMap();
+      const lat=pos.coords.latitude,lng=pos.coords.longitude;
+      deliveryMap.setView([lat,lng],17);
+      setDeliveryPin(lat,lng);
+    },()=>alert("Could not access your location. Allow location access or tap the map to place your pin."),{enableHighAccuracy:true,timeout:12000});
+  });
+  function buildMessage(){
+    const name=document.getElementById("customer-name").value.trim();
+    const phone=document.getElementById("customer-phone").value.trim();
+    const type=document.getElementById("order-type").value;
+    const address=document.getElementById("customer-address").value.trim();
+    const instructions=document.getElementById("order-instructions").value.trim();
+    if(!cart.length){alert("Please add at least one item to your cart.");return null;}
+    if(!name||!phone){alert("Please enter your name and contact number.");return null;}
+    const lat=document.getElementById("delivery-lat").value;
+    const lng=document.getElementById("delivery-lng").value;
+    if(type==="Delivery"&&(!address||!lat||!lng)){alert("For delivery, enter your address and pin your location on the map.");return null;}
+    const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+    const lines=cart.map((x,i)=>(i+1)+". "+x.name+"\n   Option: "+x.variant+"\n   Quantity: "+x.qty+"\n   Unit price: "+peso(x.price)+"\n   Line total: "+peso(x.price*x.qty)+(x.notes?"\n   Item note: "+x.notes:""));
+    return [
+      "THE BEAN — ONLINE ORDER",
+      "==============================",
+      "",
+      "ORDER ITEMS",
+      lines.join("\n\n"),
+      "",
+      "------------------------------",
+      "ESTIMATED TOTAL: "+peso(total),
+      "",
+      "CUSTOMER DETAILS",
+      "Name: "+name,
+      "Contact number: "+phone,
+      "Order type: "+type,
+      ...(type==="Delivery"?["Delivery address: "+address,"Pinned coordinates: "+lat+", "+lng,"Map: https://www.google.com/maps?q="+lat+","+lng]:[]),
+      ...(instructions?["Customer instructions: "+instructions]:[]),
+      "",
+      "Please confirm item availability, delivery fee (if applicable), and final total. Thank you!"
+    ].join("\n");
+  }
+  document.getElementById("send-order").addEventListener("click",async()=>{
+    const message=buildMessage();
+    if(!message)return;
+
+    const preview=document.getElementById("order-copy-text");
+    const feedback=document.getElementById("order-feedback");
+    const copyAgain=document.getElementById("copy-again");
+
+    // Show the exact message and open Messenger directly inside the user click
+    // so browsers are less likely to block the new tab.
+    preview.value=message;
+    preview.classList.add("visible");
+    copyAgain.hidden=false;
+    const messengerTab=window.open("https://m.me/61580304597179","_blank");
+
+    let copied=false;
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(message);
+        copied=true;
+      }
+    }catch(e){ /* Use the selection fallback below. */ }
+
+    if(!copied){
+      preview.focus();
+      preview.select();
+      preview.setSelectionRange(0,preview.value.length);
+      try{
+        copied=document.execCommand("copy");
+      }catch(e){ copied=false; }
+    }
+
+    if(copied){
+      feedback.textContent="Your order has been copied. In Messenger, tap the message box, paste (Ctrl+V or press and hold → Paste), then tap Send.";
+    }else{
+      feedback.textContent="Messenger is open. Your complete order is shown below — tap the order text, select all, copy it, then paste it into Messenger and tap Send.";
+      preview.focus();
+      preview.select();
+    }
+
+    if(!messengerTab){
+      feedback.textContent+=" If Messenger did not open, use the button below.";
+      let fallback=document.getElementById("open-messenger-fallback");
+      if(!fallback){
+        fallback=document.createElement("a");
+        fallback.id="open-messenger-fallback";
+        fallback.className="copy-again";
+        fallback.href="https://m.me/61580304597179";
+        fallback.target="_blank";
+        fallback.rel="noopener noreferrer";
+        fallback.textContent="Open The Bean Messenger";
+        feedback.insertAdjacentElement("afterend",fallback);
+      }
+    }
+  });
+  document.getElementById("copy-again").addEventListener("click",async()=>{
+    const text=document.getElementById("order-copy-text").value;
+    try{await navigator.clipboard.writeText(text);document.getElementById("order-feedback").textContent="Order summary copied again. Paste it into Messenger.";}
+    catch(e){document.getElementById("order-feedback").textContent="Please select and copy the order summary above.";}
+  });
+  renderProductChoices();renderCart();
+})();
+</script>
+
 </body>
-</html>
+</html>ss
